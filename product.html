@@ -58,7 +58,7 @@ h2{font-family:Cinzel,serif;margin-top:52px}
 </main>
 <div class="stickybar" id="sticky" hidden><span class="price" id="stickyPrice"></span><a class="backGallery" data-back-gallery aria-label="Back to Gallery" href="gallery.html">← Gallery</a></div>
 <div class="zoomwrap" id="zoom"><button class="zoomclose" id="zoomClose" aria-label="Close zoom">×</button><img id="zoomImg" alt=""></div>
-<script>
+<script src="catalogue.js"></script><script>
 (function(){
 'use strict';
 var API='https://ep-young-unit-bsph7p0m.apirest.c-7.ap-southeast-1.aws.neon.tech/neondb/rest/v1';
@@ -75,9 +75,9 @@ function render(r,related){
  $('crumb').textContent=r.name||'Piece';$('state').hidden=true;$('piece').hidden=false;$('sticky').hidden=false;
  $('eyebrow').textContent=[r.weave,r.court].filter(Boolean).join(' · ');
  $('name').textContent=r.name||'Kamakshi piece';
- var priceHtml=inr(r.price)+(r.compare_price&&Number(r.compare_price)>Number(r.price)?'<span class="compare">'+inr(r.compare_price)+'</span>':'');
+ var priceHtml=(r.catalogue_preview?(r.market_reference?('Market reference '+inr(r.market_reference)):'Price on enquiry'):inr(r.price))+(r.compare_price&&Number(r.compare_price)>Number(r.price)?'<span class="compare">'+inr(r.compare_price)+'</span>':'');
  $('price').innerHTML=priceHtml;$('stickyPrice').innerHTML=priceHtml;
- $('badge').innerHTML=(r.status==='sold_out'||Number(r.stock)<=0)?'<span class="badge">Sold out</span>':(Number(r.stock)<=3?'<span class="badge">Only '+Number(r.stock)+' left</span>':'');
+ $('badge').innerHTML=r.catalogue_preview?'<span class="badge">Catalogue preview — ordering opens at launch</span>':(r.status==='sold_out'||Number(r.stock)<=0)?'<span class="badge">Sold out</span>':(Number(r.stock)<=3?'<span class="badge">Only '+Number(r.stock)+' left</span>':'');
  $('desc').textContent=r.description||'';
  var guest='index.html?interest='+encodeURIComponent(r.name||r.slug||'')+'#guestList';
  $('guestCta').href=guest;$('stickyCta').href=guest;
@@ -111,7 +111,7 @@ if(Array.isArray(window.__KAMAKSHI_MOCK_PRODUCTS__)){
  var found=rows.find(function(r){return (slug&&r.slug===slug)||(sku&&r.sku===sku)})||rows[0];
  if(found)render(found,rows);else notFound();return;
 }
-if(!slug&&!sku){notFound();return}
+var cat=(window.__KAMAKSHI_CATALOGUE__||[]);var catFound=cat.find(function(r){return (slug&&r.slug===slug)||(sku&&r.sku===sku)});if(catFound){render(catFound,cat);return} if(!slug&&!sku){notFound();return}
 var filter=slug?('slug=eq.'+encodeURIComponent(slug)):('sku=eq.'+encodeURIComponent(sku));
 fetch(API+'/products?select='+SELECT+'&'+filter+'&illustrative=eq.false&limit=1',{headers:{Accept:'application/json'}})
  .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})

@@ -86,12 +86,12 @@ article h2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
 <p>Handwoven in Kuthampully, Thrissur, Kerala.</p>
 <a href="#guestList" class="invite">Join the Royal Guest List <span><svg aria-hidden="true" width="18" height="12" viewBox="0 0 18 12"><path d="M0 6h17M12 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></a>
 </div></section>
-<div class="note">Collection preview <b>·</b> Images and prices are illustrative. Ordering opens at launch.</div>
+<div class="note">Catalogue preview · 75 designs · Market reference prices shown; final price and availability to be confirmed. Ordering opens at launch.</div>
 <section class="bound" id="collection" aria-label="Collection">
 <div class="js" id="searchbox" hidden><input type="search" placeholder="Search by name, fabric or occasion" aria-label="Search pieces" id="query" maxlength="80"><button aria-label="Close search" id="stop">×</button></div>
 <div class="js occasions" aria-label="Shop by occasion" role="group">
 <button value="">All pieces</button><button>Temple Morning</button><button>Onam</button><button>Wedding Guest</button><button>Festival Evening</button><button>Grihapravesham</button><button>Everyday Grace</button></div>
-<div class="js line"><span id="count" role="status">Showing 8 pieces</span><button id="filter"><svg><use href="#tune"/></svg>Filters <span></span></button>
+<div class="js line"><span id="count" role="status">Showing 75 pieces</span><button id="filter"><svg><use href="#tune"/></svg>Filters <span></span></button>
 <label class="sort"><span>Sort by</span><select aria-label="Sort by" id="sort"><option value="">Featured</option><option value="asc">Price low</option><option value="desc">Price high</option><option value="name">Name A–Z</option></select></label></div>
 <div class="js" id="active" hidden><span></span><button class="reset">Clear all</button></div>
 <div id="grid"><article id="classic-cotton-kasavu" data-fabric="Cotton" data-type="Saree" data-border="Slim" data-occasion="Everyday Grace" data-price="3499" data-bridal="0" data-weave="Cotton Kasavu" data-source="img-16.webp">
@@ -255,8 +255,8 @@ function openPiece(a){
  for(const [i,tag] of ['dt','dd'].entries()){const t=document.createElement(tag);t.textContent=pair[i];$('dl').appendChild(t)}}
  const real=a._real||null,gal=$('#detailGallery'),vid=$('#detailVideo'),note=$('#detailNote'),vf=$('#viewFull');
  if(real){
-   note.textContent=real.stock<=0||real.status==='sold_out'?'This piece is sold out. Join the Royal Guest List for the next weaving.':'Actual piece from our weaver partners. Ordering opens at launch — join the Royal Guest List.';
-   vf.hidden=false;vf.href='https://kamakshihandlooms.com/product.html?slug='+encodeURIComponent(real.slug||real.sku);
+   note.textContent=real.catalogue_preview?'Catalogue preview. Market reference price only — final Kamakshi price, zari composition and availability to be confirmed. Ordering opens at launch.':real.stock<=0||real.status==='sold_out'?'This piece is sold out. Join the Royal Guest List for the next weaving.':'Actual piece from our weaver partners. Ordering opens at launch — join the Royal Guest List.';
+   vf.hidden=false;vf.href=real.catalogue_preview?('https://kamakshihandlooms.com/products/'+real.slug+'.html'):('https://kamakshihandlooms.com/product.html?slug='+encodeURIComponent(real.slug||real.sku));
    const urls=real._gallery||[];gal.innerHTML='';gal.hidden=urls.length<2;
    const labels=['Full saree view','Pallu & border','Blouse piece','Fabric close-up'];
    urls.forEach((u,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',String(i===0));
@@ -298,6 +298,7 @@ document.body.classList.add('ready');load();
 window.addEventListener('hashchange',()=>{if(!detail.open)load()});
 
 </script>
+<script src="catalogue.js"></script>
 <script id="real-products-loader">
 (function(){
 'use strict';
@@ -321,19 +322,19 @@ function renderReal(rows){
   r.slug=r.slug||slugify(r.sku);r._gallery=galleryOf(r);
   var a=template.cloneNode(true);a._real=r;a.id=r.slug;a.hidden=false;
   a.dataset.occasion=r.court||'';a.dataset.type=typeOf(r);a.dataset.fabric=fabricOf(r);
-  a.dataset.border=designOf(r);a.dataset.price=Number(r.price||0);a.dataset.weave=r.weave||'';
+  a.dataset.border=designOf(r);a.dataset.price=Number(r.price||r.market_reference||0);a.dataset.weave=r.weave||'';
   a.dataset.sku=r.sku||'';a.dataset.design=designOf(r);a.dataset.colour=r.colour||'';
   a.dataset.bridal=(r.court==='Wedding Guest')?'1':'0';
-  var link=a.querySelector('a.product');link.href='product.html?slug='+encodeURIComponent(r.slug);
+  var link=a.querySelector('a.product');link.href=r.catalogue_preview?('products/'+r.slug+'.html'):('product.html?slug='+encodeURIComponent(r.slug));
   var img=a.querySelector('.photo img');img.src=r._gallery[0]||fallback;img.alt=r.name||'Kamakshi Handlooms piece';img.loading='lazy';
   img.onerror=function(){if(fallback&&img.src!==fallback)img.src=fallback;else img.style.visibility='hidden'};
   var photo=a.querySelector('.photo');
   photo.querySelectorAll('.badge-soldout,.badge-low').forEach(function(b){b.remove()});
-  if(r.status==='sold_out'||Number(r.stock)<=0){var b=document.createElement('span');b.className='badge-soldout';b.textContent='Sold out';photo.appendChild(b)}
-  else if(Number(r.stock)<=3){var b2=document.createElement('span');b2.className='badge-low';b2.textContent='Only '+Number(r.stock)+' left';photo.appendChild(b2)}
+  if(!r.catalogue_preview&&(r.status==='sold_out'||Number(r.stock)<=0)){var b=document.createElement('span');b.className='badge-soldout';b.textContent='Sold out';photo.appendChild(b)}
+  else if(!r.catalogue_preview&&Number(r.stock)<=3){var b2=document.createElement('span');b2.className='badge-low';b2.textContent='Only '+Number(r.stock)+' left';photo.appendChild(b2)}
   a.querySelector('.category').textContent=[r.weave,r.court].filter(Boolean).join(' · ');
   a.querySelector('h2').textContent=r.name||'Kamakshi piece';
-  var price=a.querySelector('.price');price.textContent=inr(r.price);
+  var price=a.querySelector('.price');price.textContent=r.catalogue_preview?(r.market_reference?('Market reference '+inr(r.market_reference)):'Price on enquiry'):inr(r.price);
   if(r.compare_price&&Number(r.compare_price)>Number(r.price)){var c=document.createElement('span');c.className='compare';c.textContent=inr(r.compare_price);price.appendChild(c)}
   var p=a.querySelector('p');if(p)p.textContent=r.description||[r.weave,r.fabric,r.zari,r.colour].filter(Boolean).join(' · ');
   var heart=a.querySelector('.heart');heart.setAttribute('aria-pressed','false');
@@ -353,8 +354,8 @@ function load(){
  fetch(API+'/products?select='+SELECT+'&status=eq.published&illustrative=eq.false&order=sort_order.asc',
    {headers:{Accept:'application/json'},signal:ctrl?ctrl.signal:undefined})
   .then(function(r){if(timer)clearTimeout(timer);if(!r.ok)throw new Error('Data API '+r.status);return r.json()})
-  .then(function(rows){if(Array.isArray(rows)&&rows.length)renderReal(rows)})
-  .catch(function(){/* keep preview pieces exactly as designed */});
+  .then(function(rows){if(Array.isArray(rows)&&rows.length)renderReal(rows);else if(window.__KAMAKSHI_CATALOGUE__)renderReal(window.__KAMAKSHI_CATALOGUE__)})
+  .catch(function(){if(window.__KAMAKSHI_CATALOGUE__)renderReal(window.__KAMAKSHI_CATALOGUE__)});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',load);else load();
 })();
