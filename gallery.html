@@ -115,7 +115,7 @@ html.embed .shell{height:100%;min-height:0;grid-template-rows:minmax(0,1fr) auto
    <div class="piece-details" id="pieceDetails"></div>
    <div class="piece-actions">
     <a id="pieceFull" class="primary" href="#">View Full Product Details →</a>
-    <button type="button" id="pieceBack">Back to runway</button>
+    <button type="button" id="pieceBack">Back to Gallery</button>
    </div>
   </div>
  </div>
@@ -141,7 +141,7 @@ function select(i){
  b.className='look '+role;b.tabIndex=offset?-1:0;b.setAttribute('aria-hidden',String(offset!==0));b.setAttribute('aria-label',(offset?'Show ':'Enlarge ')+data[j].name);
  });
  animate();$('h2').textContent=d.name;$('.price').textContent=d.price?d.price+'  ·  Illustrative preview':'Illustrative preview';
- $('.cta').href=d.url;$('.cta span').textContent=d.url.endsWith('/shop.html')?'Browse shop':'View piece';
+ $('.cta').href=d.url;$('.cta span').textContent='View piece';$('.cta').setAttribute('aria-label','View piece — '+d.name);
  $('#num').textContent=String(current+1).padStart(2,'0');$('.price').dataset.count=$('#num').textContent+' / 10';$('.counter em').style.width=((current+1)*100/n)+'%';
 }
 motion.onclick=()=>{playing=!playing;animate()};$('#prev').onclick=()=>select(current-1);$('#next').onclick=()=>select(current+1);

@@ -44,7 +44,7 @@ h2{font-family:Cinzel,serif;margin-top:52px}
 <header><a class="brand" href="index.html">KAMAKSHI HANDLOOMS</a><nav><a href="shop.html">Shop All</a><a href="index.html#guestList">Royal Guest List</a><a href="contact.html">Contact</a></nav></header>
 <main class="wrap">
 <div class="crumbs"><a href="index.html">Home</a> · <a href="shop.html">Royal Rail — Shop All</a> · <span id="crumb">Piece</span></div>
-<p style="margin:0 0 16px"><a class="backGallery" data-back-gallery href="gallery.html">← Back to Gallery</a></p>
+<p style="margin:0 0 16px"><a class="backGallery" data-back-gallery href="index.html#gallery">← Back to Gallery</a></p>
 <div id="state" class="state"><h1>Opening the chamber…</h1><p>Fetching this piece from the palace.</p></div>
 <div id="piece" class="grid" hidden>
  <section><img class="mainimg" id="mainImg" alt=""><div class="thumbs" id="thumbs"></div><video class="drape" id="drape" controls playsinline hidden></video></section>
@@ -56,7 +56,7 @@ h2{font-family:Cinzel,serif;margin-top:52px}
 </div>
 <section id="relatedWrap" hidden><h2>More from the palace</h2><div class="related" id="related"></div></section>
 </main>
-<div class="stickybar" id="sticky" hidden><span class="price" id="stickyPrice"></span><a class="backGallery" data-back-gallery aria-label="Back to Gallery" href="gallery.html">← Gallery</a></div>
+<div class="stickybar" id="sticky" hidden><span class="price" id="stickyPrice"></span><a class="backGallery" data-back-gallery aria-label="Back to Gallery" href="index.html#gallery">← Gallery</a></div>
 <div class="zoomwrap" id="zoom"><button class="zoomclose" id="zoomClose" aria-label="Close zoom">×</button><img id="zoomImg" alt=""></div>
 <script src="catalogue.js"></script><script>
 (function(){
@@ -123,4 +123,4 @@ fetch(API+'/products?select='+SELECT+'&'+filter+'&illustrative=eq.false&limit=1'
  }).catch(notFound);
 })();
 </script>
-</body></html>
+<script>document.querySelectorAll('a[href$="index.html#gallery"]').forEach(function(a){a.addEventListener('click',function(){try{sessionStorage.setItem('kamakshi-journey','palace')}catch(e){}})})</script></body></html>

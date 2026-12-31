@@ -130,7 +130,7 @@ html.journey-locked,html.journey-locked body{overflow:hidden!important;height:10
 </style>
 <script>(function(){try{
 if("scrollRestoration" in history)history.scrollRestoration="manual";
-if(!sessionStorage.getItem("kamakshi-journey")){
+if(location.hash==="#gallery")sessionStorage.setItem("kamakshi-journey","palace"); if(!sessionStorage.getItem("kamakshi-journey")){
 document.documentElement.classList.add("journey-locked");
 if(location.hash&&location.hash!=="#entrance")history.replaceState(null,"",location.pathname+location.search);
 window.scrollTo(0,0);
@@ -2224,4 +2224,98 @@ if(fromGallery){
  document.addEventListener('keydown',function(e){if(e.key==='Escape'){e.preventDefault();e.stopPropagation();goBack()}},true);
 }})();</script>
 <script id="roof-tagline-scroll">(function(){function t(){document.body.classList.toggle('tagline-hidden',window.scrollY>80)}window.addEventListener('scroll',t,{passive:true});window.addEventListener('resize',t);t()})();</script>
+
+<style id="fix-20270101-urgent">
+.mood-img,.pick-img{aspect-ratio:4/5!important;overflow:hidden!important}
+.mood-img img,.pick-img img,.rail-cloth img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:center 22%!important;transform:none!important;display:block}
+.rail-cloth{aspect-ratio:3/3.7!important;overflow:hidden!important}
+.runway-gallery{height:auto!important;min-height:0!important}
+.runway-gallery iframe{height:calc(100dvh - 58px)!important;min-height:520px!important}
+.gallery-continue{display:flex;align-items:center;justify-content:center;gap:10px;height:58px;background:#21070c;color:#e8c877;font:600 15px Georgia,serif;letter-spacing:.06em;cursor:pointer;border:0;width:100%}
+.gallery-continue:hover{color:#fff3d6}
+.rail-soon{display:block;font-size:12px;opacity:.85;margin-top:2px}
+.card-count{font-size:12px;opacity:.9}
+</style>
+<script src="catalogue.js?v=75-20270101"></script>
+<script id="palace-catalogue-75">
+(function(){
+ var data=window.__KAMAKSHI_CATALOGUE__||[];
+ // continue strip under runway iframe so palace scroll never traps
+ var sec=document.getElementById('gallery');
+ if(sec&&!sec.querySelector('.gallery-continue')){
+   var b=document.createElement('button');b.className='gallery-continue';b.type='button';
+   b.innerHTML='Continue through the palace &nbsp;↓';
+   b.onclick=function(){var d=document.getElementById('display');if(d)d.scrollIntoView({behavior:'smooth'})};
+   sec.appendChild(b);
+ }
+ if(!data.length)return;
+ var track=document.getElementById('railTrack'),count=document.getElementById('railCount');
+ if(!track)return;
+ function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+ function inr(n){return '₹'+Number(n).toLocaleString('en-IN')}
+ // fresh selects (strip old 8-piece listeners), weave options = real inventory
+ ['railOccasion','railWeave','railPrice','railSort'].forEach(function(id){
+   var el=document.getElementById(id);if(!el)return;var c=el.cloneNode(true);el.parentNode.replaceChild(c,el);
+ });
+ var weaveSel=document.getElementById('railWeave');
+ if(weaveSel)weaveSel.innerHTML='<option value="all">All weaves</option><option>Kara Border</option><option>Tissue Kasavu</option><option>Set Mundu</option><option>Double Mundu</option><option>Tamil Nadu Cotton</option>';
+ function val(id){var e=document.getElementById(id);return e?e.value:'all'}
+ function render(){
+   var occ=val('railOccasion'),weave=val('railWeave'),price=val('railPrice'),sort=val('railSort');
+   var list=data.filter(function(x){
+     if(occ!=='all'&&x.court!==occ)return false;
+     if(weave!=='all'&&x.weave!==weave)return false;
+     var r=x.market_reference;
+     if(price==='Under ₹5,000'&&!(r&&r<5000))return false;
+     if(price==='₹5,000 – ₹10,000'&&!(r&&r>=5000&&r<=10000))return false;
+     if(price==='Above ₹10,000'&&!(r&&r>10000))return false;
+     return true;
+   });
+   if(sort==='Price: low to high')list.sort(function(a,b){return(a.market_reference||1e12)-(b.market_reference||1e12)});
+   if(sort==='Price: high to low')list.sort(function(a,b){return(b.market_reference||0)-(a.market_reference||0)});
+   if(sort==='Name: A to Z')list.sort(function(a,b){return a.name.localeCompare(b.name)});
+   track.innerHTML=list.map(function(x){
+     return '<a class="rail-item" href="products/'+esc(x.slug)+'.html" style="text-decoration:none">'
+      +'<span class="rail-hanger" aria-hidden="true"></span>'
+      +'<span class="rail-cloth"><img src="'+esc(x.photo_url)+'" alt="'+esc(x.name)+'" loading="lazy" decoding="async" draggable="false"></span>'
+      +'<span class="rail-name">'+esc(x.name)+'</span>'
+      +'<span class="rail-price">'+(x.market_reference?'Market reference '+inr(x.market_reference):'Price on enquiry')+'</span>'
+      +'<span class="rail-soon">Kamakshi price: Coming soon — will update on launch</span>'
+      +'<span class="rail-viewcue">View piece →</span></a>';
+   }).join('');
+   if(count)count.textContent='Showing '+list.length+' pieces';
+   var empty=document.getElementById('railEmpty');
+   if(empty){empty.hidden=list.length>0;
+     var et=document.getElementById('railEmptyText');
+     if(et&&!list.length)et.textContent='Pieces being woven — this weave joins at launch. Browse Kara Border and Tissue Kasavu meanwhile.';}
+   track.scrollLeft=0;
+ }
+ ['railOccasion','railWeave','railPrice','railSort'].forEach(function(id){
+   var e=document.getElementById(id);if(e)e.addEventListener('change',render);
+ });
+ var clear=document.getElementById('railClear');
+ if(clear){var cc=clear.cloneNode(true);clear.parentNode.replaceChild(cc,clear);
+   cc.addEventListener('click',function(){['railOccasion','railWeave','railPrice','railSort'].forEach(function(id){var e=document.getElementById(id);if(e)e.selectedIndex=0});render()});}
+ render();
+ // occasion / weave cards: real counts + shop filtered
+ var occCount={},weaveCount={};
+ data.forEach(function(x){occCount[x.court]=(occCount[x.court]||0)+1;weaveCount[x.weave]=(weaveCount[x.weave]||0)+1});
+ document.querySelectorAll('[data-cat-occ]').forEach(function(card){
+   var occ=card.getAttribute('data-cat-occ'),n=occCount[occ]||0;
+   var cue=card.querySelector('.mood-cue');
+   if(cue)cue.innerHTML='Shop this occasion → <span class="card-count">('+n+' pieces)</span>';
+   card.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();
+     location.href='shop.html?occasion='+encodeURIComponent(occ)+'#collection'},true);
+ });
+ document.querySelectorAll('[data-cat-weave]').forEach(function(card){
+   var w=card.getAttribute('data-cat-weave'),n=weaveCount[w]||0;
+   var cue=card.querySelector('.pick-cue');
+   if(cue)cue.innerHTML=n?('Shop this weave → <span class="card-count">('+n+' pieces)</span>'):'Joining at launch — coming soon';
+   card.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();
+     if(n)location.href='shop.html?weave='+encodeURIComponent(w)+'#collection';
+     else{var sel=document.getElementById('railWeave');if(sel){sel.value=w;render()}
+       document.getElementById('royalRail').scrollIntoView({behavior:'smooth'})}},true);
+ });
+})();
+</script>
 </body></html>
