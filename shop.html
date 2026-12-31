@@ -91,7 +91,7 @@ article h2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
 <div class="js" id="searchbox" hidden><input type="search" placeholder="Search by name, fabric or occasion" aria-label="Search pieces" id="query" maxlength="80"><button aria-label="Close search" id="stop">×</button></div>
 <div class="js occasions" aria-label="Shop by occasion" role="group">
 <button value="">All pieces</button><button>Temple Morning</button><button>Onam</button><button>Wedding Guest</button><button>Festival Evening</button><button>Grihapravesham</button><button>Everyday Grace</button></div>
-<div class="js line"><span id="count" role="status">8 pieces</span><button id="filter"><svg><use href="#tune"/></svg>Filters <span></span></button>
+<div class="js line"><span id="count" role="status">Showing 8 pieces</span><button id="filter"><svg><use href="#tune"/></svg>Filters <span></span></button>
 <label class="sort"><span>Sort by</span><select aria-label="Sort by" id="sort"><option value="">Featured</option><option value="asc">Price low</option><option value="desc">Price high</option><option value="name">Name A–Z</option></select></label></div>
 <div class="js" id="active" hidden><span></span><button class="reset">Clear all</button></div>
 <div id="grid"><article id="classic-cotton-kasavu" data-fabric="Cotton" data-type="Saree" data-border="Slim" data-occasion="Everyday Grace" data-price="3499" data-bridal="0" data-weave="Cotton Kasavu" data-source="img-16.webp">
@@ -162,7 +162,7 @@ article h2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
 <div class="actions"><button type="button" class="reset">Clear all</button><button type="submit" class="primary">Apply filters</button></div></form></dialog>
 <dialog id="detail" aria-labelledby="productTitle"><button class="close" aria-label="Close product">×</button><div class="detailContent"><div class="zoom"><button aria-label="Enlarge image" aria-pressed="false"><img alt=""></button></div>
 <div class="info"><div class="category"></div><h2 id="productTitle"></h2><span class="price"></span><p id="desc"></p><dl></dl>
-<div class="detail-gallery" id="detailGallery" hidden></div><video id="detailVideo" controls playsinline hidden></video><small id="detailNote">Illustrative image and preview price. Product details and availability will be confirmed at launch.</small><br><a id="viewFull" href="#" hidden>View full product →</a>
+<div class="detail-gallery" id="detailGallery" hidden></div><video id="detailVideo" controls playsinline hidden></video><small id="detailNote">Illustrative image and preview price. Product details and availability will be confirmed at launch.</small><br><a id="viewFull" href="#" hidden>View Full Product Details</a>
 <a id="enquire" class="primary">Enquire by email <svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16"><path d="M2 14 14 2M3 2h11v11" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a><div class="actions"><button id="saveOne">Save piece</button><button id="share">Copy link</button></div><input id="copy" readonly hidden aria-label="Product link"></div></div></dialog>
 <div role="status" id="toast" hidden></div>
 <script>
@@ -215,7 +215,7 @@ function show(){
  if(state.sort==='name')rows.sort((a,b)=>a.id.localeCompare(b.id));
  items.forEach(a=>a.hidden=!rows.includes(a));rows.forEach(a=>$('#grid').appendChild(a));
  tabs.forEach((t,i)=>t.setAttribute('aria-pressed',String(i===0?!state.occasion&&!state.bridal&&!state.soon:t.textContent===state.occasion)));
- $('#count').textContent=rows.length+(rows.length===1?' piece':' pieces');
+ $('#count').textContent='Showing '+rows.length+(rows.length===1?' piece':' pieces');
  $('#empty').hidden=!!rows.length;
  const noSaves=state.wish&&!saved.size;
  $('#empty h2').textContent=noSaves?'No saved pieces yet':state.soon?state.soon+' is coming soon':'No matching pieces';
@@ -256,7 +256,7 @@ function openPiece(a){
  const real=a._real||null,gal=$('#detailGallery'),vid=$('#detailVideo'),note=$('#detailNote'),vf=$('#viewFull');
  if(real){
    note.textContent=real.stock<=0||real.status==='sold_out'?'This piece is sold out. Join the Royal Guest List for the next weaving.':'Actual piece from our weaver partners. Ordering opens at launch — join the Royal Guest List.';
-   vf.hidden=false;vf.href='product.html?slug='+encodeURIComponent(real.slug||real.sku);
+   vf.hidden=false;vf.href='https://kamakshihandlooms.com/product.html?slug='+encodeURIComponent(real.slug||real.sku);
    const urls=real._gallery||[];gal.innerHTML='';gal.hidden=urls.length<2;
    const labels=['Full saree view','Pallu & border','Blouse piece','Fabric close-up'];
    urls.forEach((u,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',String(i===0));
@@ -267,7 +267,7 @@ function openPiece(a){
    if(real.video_url){vid.src=real.video_url;vid.hidden=false}else{vid.removeAttribute('src');vid.hidden=true}
    const extra=[['Weave',real.weave],['Zari',real.zari],['Colour',real.colour],['Length & blouse',real.length_blouse],['Weaver / Society',real.weaver],['Origin',real.origin],['GI status',real.gi_status],['Handloom Mark',real.handloom_mark],['SKU',real.sku]].filter(x=>x[1]);
    for(const pair of extra){for(const [i,tag] of ['dt','dd'].entries()){const t=document.createElement(tag);t.textContent=pair[i];$('dl').appendChild(t)}}
- }else{gal.hidden=true;vid.hidden=true;vf.hidden=true;note.textContent='Illustrative image and preview price. Product details and availability will be confirmed at launch.'}
+ }else{gal.hidden=true;vid.hidden=true;vf.hidden=false;vf.href='https://kamakshihandlooms.com/products/'+a.id+'.html';note.textContent='Illustrative image and preview price. Product details and availability will be confirmed at launch.'}
  $('#enquire').href='mailto:hello@kamakshihandlooms.com?subject='+encodeURIComponent('Kamakshi Handlooms — '+title)+'&body='+encodeURIComponent('Please let me know when '+title+' becomes available.');
  $('#copy').hidden=true;$('#share').textContent='Copy link';$('#saveOne').removeAttribute('title');mark();openDialog(detail);writeURL(a.id)
 }
