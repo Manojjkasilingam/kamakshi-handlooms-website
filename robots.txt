@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
+
 Sitemap: https://kamakshihandlooms.com/sitemap.xml
