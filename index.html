@@ -94,6 +94,7 @@ window.addEventListener("load",function(){
 /* Only addition to live entrance: two doors above Welcome button, hover journey labels */
 .entrance-doors{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(148px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:80;display:flex;gap:min(19vw,230px);justify-content:center;opacity:1!important;visibility:visible!important;pointer-events:auto!important}
 html:not(.journey-locked) .entrance-doors{opacity:0!important;visibility:hidden!important;pointer-events:none!important;transition:opacity .4s ease,visibility .4s}
+body.at-home .entrance-doors{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
 .door-wrap{position:relative}
 .door-btn{display:inline-flex;align-items:center;justify-content:center;width:min(212px,42vw);min-height:44px;padding:10px 16px;border-radius:8px;font-family:var(--serif);font-size:1.05rem;font-weight:600;line-height:1.15;text-decoration:none;cursor:pointer;transition:transform .25s,box-shadow .25s}
 .door-btn.enter{background:linear-gradient(180deg,#f0d488,#c9a24b 55%,#b18a35);border:1.5px solid #ffe9ad;color:#2a1a05;box-shadow:0 14px 38px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.55)}
@@ -2227,4 +2228,5 @@ form.addEventListener("submit",function(ev){
 })();</script>
 
 <script>(function(){var g=document.getElementById('heroLoadGuard');if(!g)return;function done(){g.classList.add('done');setTimeout(function(){g.remove()},650)}var img=document.querySelector('.entrance-sticky .bg img');if(img&&img.complete&&img.naturalWidth){requestAnimationFrame(done)}else if(img){img.addEventListener('load',done,{once:true});img.addEventListener('error',done,{once:true});setTimeout(done,2600)}else{setTimeout(done,900)}})();</script>
+<script>(function(){function home(){document.body.classList.toggle('at-home',window.scrollY<60)}window.addEventListener('scroll',home,{passive:true});window.addEventListener('resize',home);home()})();</script>
 </body></html>
