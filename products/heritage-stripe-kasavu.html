@@ -49,11 +49,16 @@ h2{font-family:Cinzel,serif;margin-top:52px}
 .zoom .zlabel{position:sticky;top:22px;margin-left:20px;color:#e8c877;font-weight:800;letter-spacing:.08em}
 footer{padding:34px 20px 110px;text-align:center;color:#d8c9a3;font-size:.88rem}
 .social a{margin:0 8px}
+.backGallery{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(201,162,75,.75);color:#e8c877;text-decoration:none;font-weight:700;font-size:.9rem;padding:9px 16px;border-radius:999px;background:rgba(44,8,11,.55)}
+.backGallery:hover{background:rgba(201,162,75,.16)}
+.stickybar a.backGallery{background:transparent;color:#e8c877;border:1px solid rgba(201,162,75,.75);padding:11px 14px;font-size:.9rem}
+@media(max-width:560px){.stickybar{gap:8px;padding-left:12px;padding-right:12px}.stickybar a{padding:11px 13px}.stickybar a.backGallery{padding:10px 11px}}
 </style></head><body>
 <header><a class="brand" href="../index.html">Kamakshi Handlooms</a>
 <nav aria-label="Product page"><a href="../index.html#royalRail">Royal Rail — Shop All</a><a href="../index.html#guestList">Royal Guest List</a><a href="../contact.html">Contact Us</a></nav></header>
 <main class="wrap">
 <p class="crumbs"><a href="../index.html">Home</a> › <a href="../index.html#royalRail">Royal Rail — Shop All</a> › Heritage Stripe Kasavu</p>
+<p style="margin:0 0 16px"><a class="backGallery" data-back-gallery href="../gallery.html">← Back to Gallery</a></p>
 <div class="grid">
 <div>
 <img class="mainimg" id="mainImg" src="https://br-proud-pine-bs4gj7sr.storage.c-7.ap-southeast-1.aws.neon.tech/kamakshi-public/img-15.webp" alt="Folded cream kasavu saree with gold stripe border beside jasmine and a brass lamp on a creamy ivory background" tabindex="0" role="button" aria-label="Tap to zoom — Heritage Stripe Kasavu preview image">
@@ -88,7 +93,7 @@ footer{padding:34px 20px 110px;text-align:center;color:#d8c9a3;font-size:.88rem}
 <p class="social"><a href="https://instagram.com/handlooms.kamakshi" target="_blank" rel="noopener">Instagram</a><a href="https://facebook.com/handlooms.kamakshi" target="_blank" rel="noopener">Facebook</a><a href="https://youtube.com/@handlooms.kamakshi" target="_blank" rel="noopener">YouTube</a><a href="https://pinterest.com/kamakshihandlooms" target="_blank" rel="noopener">Pinterest</a></p>
 <p><a href="../index.html#authenticity">Authenticity</a> · <a href="../index.html#vault">Bridal Collection</a> · <a href="../index.html#partners">Weaver Partnerships</a> · <a href="../articles.html">Articles</a></p></footer>
 <div class="stickybar"><span class="p">₹10,999<small>preview price · ordering opens at launch</small></span>
-<a href="../index.html?interest=Heritage%20Stripe%20Kasavu#guestList">Join the Royal Guest List</a></div>
+<a class="backGallery" data-back-gallery aria-label="Back to Gallery" href="../gallery.html">← Gallery</a></div>
 <div class="zoom" id="zoom" role="dialog" aria-modal="true" aria-label="Zoomed product image">
 <button class="zclose" id="zoomClose" aria-label="Close zoom">×</button><span class="zlabel" id="zoomLabel">Full saree view</span>
 <img id="zoomImg" src="https://br-proud-pine-bs4gj7sr.storage.c-7.ap-southeast-1.aws.neon.tech/kamakshi-public/img-15.webp" alt="Folded cream kasavu saree with gold stripe border beside jasmine and a brass lamp on a creamy ivory background — zoomed preview image">
@@ -107,4 +112,5 @@ document.getElementById("zoomClose").addEventListener("click",close);
 zoom.addEventListener("click",function(e){if(e.target===zoom)close()});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&zoom.classList.contains("open"))close()});
 })();</script>
+<script>document.querySelectorAll('[data-back-gallery]').forEach(function(a){a.addEventListener('click',function(e){try{var r=document.referrer||'';if(history.length>1&&/(gallery\.html|index\.html|kamakshihandlooms\.com\/?($|\?|#))/.test(r)){e.preventDefault();history.back();}}catch(_){}});});</script>
 </body></html>
