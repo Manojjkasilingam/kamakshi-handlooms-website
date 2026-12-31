@@ -161,7 +161,7 @@ window.scrollTo(0,0);
 <p class="roof-tagline">Authentic Kuthampully Kasavu · Handwoven in Kerala</p>
 <nav class="palace-dropdown" id="palaceDropdown" aria-label="Palace menu" hidden>
 <button type="button" data-goto="#entrance">The Palace</button>
-<a href="gallery.html">Kasavu Gallery</a>
+<a href="#gallery">Kasavu Gallery</a>
 <a href="shop.html">The Kasavu Collection</a>
 <button type="button" data-open-court>Weaver Partnerships</button>
 <button type="button" data-goto="#promise">The Five Promises</button>
@@ -172,7 +172,7 @@ window.scrollTo(0,0);
 <div class="roomlabel" id="roomLabel" aria-hidden="true">The Entrance</div>
 <div class="langlabel" aria-hidden="true">EN</div>
 <button class="shopcta" id="shopCta">Shop the Collection</button>
-<div class="welcome" id="welcomeToast" role="status" aria-live="polite"><b>Welcome to the Kasavu Gallery</b><span>Drag sideways to look around the hall — touch a glowing ◆ on the presentation piece.</span></div>
+<div class="welcome" id="welcomeToast" role="status" aria-live="polite"><b>Welcome to the Kasavu Gallery</b><span>The models are lined up for you — swipe one by one.</span></div>
 
 <main>
 <!-- THE ENTRANCE -->
@@ -194,7 +194,7 @@ window.scrollTo(0,0);
 <p class="lede">Authentic Kuthampully kasavu, handwoven in the heart of Thrissur, presented chamber by chamber with the grace befitting kings and queens. From the shores of Kerala to homes across India, the Middle East and beyond, every weave carries the soul of a timeless tradition. Every fabric is named, every zari honestly described, and every creation honours the hands that brought it to life.</p>
 <p class="weaver" style="font-weight:700;letter-spacing:.06em">Rooted in Kerala. Woven for the world.</p>
 <div class="ctas">
-<a class="btn ghost" href="gallery.html">Discover the Gallery</a>
+<a class="btn ghost" href="#gallery">Discover the Gallery</a>
 </div>
 <p class="preview-note">Preview — ordering opens at launch</p>
 <div class="sign" aria-hidden="true">Kamakshi Handlooms</div>
@@ -217,38 +217,11 @@ window.scrollTo(0,0);
 <script>(function(){var K=window.__KIMG||[];document.querySelectorAll('[data-kimg]').forEach(function(e){var v=K[+e.dataset.kimg];if(v)e.src=v});document.querySelectorAll('[data-ksrcset]').forEach(function(e){var v=K[+e.dataset.ksrcset];if(v)e.srcset=v});})();</script>
 <div class="kasavu" aria-hidden="true"></div>
 
-<!-- THE KASAVU GALLERY — panoramic central hall -->
-<section class="gallery" id="gallery" data-room="The Kasavu Gallery" aria-label="The Kasavu Gallery — drag sideways to look around">
-<div class="pano" id="pano" tabindex="0" aria-label="Panoramic palace gallery. Drag sideways, or use the left and right arrow keys, to look around. Scroll or swipe up and down to continue through the palace.">
-<picture><source media="(max-width:820px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-ksrcset="4"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-kimg="5" alt="Panoramic arched Kasavu Gallery at Kamakshi Handlooms displaying Kuthampully kasavu sarees" id="panoImg" decoding="async"></picture>
-</div>
-<div class="motes" aria-hidden="true">
-<i style="left:14%;top:64%"></i><i style="left:30%;top:38%;animation-delay:2s"></i><i style="left:46%;top:72%;animation-delay:4s"></i>
-<i style="left:60%;top:30%;animation-delay:1s"></i><i style="left:74%;top:58%;animation-delay:3s"></i><i style="left:87%;top:42%;animation-delay:5s"></i>
-</div>
-<div class="gallery-title">
-<p class="eyebrow">The Central Hall</p>
-<h2 id="galleryTitle" tabindex="-1">The Kasavu Gallery</h2>
-<p>Drag sideways to look around the hall · touch a glowing point on the presentation piece</p>
-</div>
-<div class="hero-stage">
-<div class="presentation">
-<div class="hero-frame">
-<img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-kimg="9" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-ksrcsetd="10:640w,9:940w" sizes="(max-width:820px) 262px, 330px" decoding="async" alt="Woman wearing an off-white tissue kasavu saree with gold zari border, gold jhumka earrings and jasmine in her hair, against a creamy ivory backdrop">
-<div class="spotlight" aria-hidden="true"></div>
-<button class="hotspot" style="left:36%;top:64%" data-hot="zari" aria-expanded="false" aria-label="Discover the zari border">◆</button>
-<button class="hotspot" style="left:70%;top:46%" data-hot="pallu" aria-expanded="false" aria-label="Discover the pallu">◆</button>
-<button class="hotspot" style="left:50%;top:88%" data-hot="mark" aria-expanded="false" aria-label="Discover the Handloom Mark">◆</button>
-</div>
-<div class="hero-plinth" aria-hidden="true"></div>
-</div>
-<div class="plaque"><div class="t">Signature Drape</div><div class="s">Kasavu worn as it was woven to be worn · presented as for a king and queen</div></div>
-<button class="maketap" id="openJourney" type="button" aria-haspopup="dialog" aria-label="Seed to Kasavu — watch how kasavu is made, from cotton seed to finished saree"><span class="maketap-medallion" aria-hidden="true"><svg viewBox="0 0 10 12" focusable="false"><path d="M1 1l8 5-8 5z"/></svg></span><span class="maketap-text"><em>Seed to Kasavu</em><span class="maketap-sep" aria-hidden="true">·</span><span class="maketap-watch">Watch the making</span></span></button>
-</div>
-<div class="hotcard" id="hotCard" role="status">
-<button class="x" id="hotClose" aria-label="Close detail">×</button>
-<h3 id="hotTitle"></h3><p id="hotBody"></p>
-</div>
+<!-- THE KASAVU GALLERY — Kasavu Runway lineup (runway-in-palace) -->
+<section class="runway-gallery" id="gallery" data-room="The Kasavu Gallery" aria-label="The Kasavu Gallery — Kasavu Runway, swipe the models one by one" style="background:#21070c">
+<style>.runway-gallery{height:100dvh;min-height:600px;background:#21070c;position:relative}.runway-gallery iframe{display:block;width:100%;height:100%;border:0;background:#21070c}@media(max-width:740px){.runway-gallery{min-height:560px}}</style>
+<iframe src="gallery.html?embed=1&v=runway3" title="The Kasavu Gallery — Kasavu Runway" loading="lazy" scrolling="no"></iframe>
+<button id="openJourney" type="button" aria-haspopup="dialog" aria-label="Seed to Kasavu — watch the making" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Seed to Kasavu · Watch the making</button>
 </section>
 <div class="kasavu" aria-hidden="true"></div>
 
@@ -568,7 +541,7 @@ window.scrollTo(0,0);
 
 <footer><div class="wrap cols">
 <div><h3>Kamakshi Handlooms</h3><p>Preview site — Kamakshi Handlooms presents authentic Kuthampully kasavu, for discussion with weaver partners. Nothing is for sale yet; prices, pieces and photographs are illustrative samples of the planned collection.</p><nav class="social" aria-label="Kamakshi Handlooms on social media"><a href="https://instagram.com/handlooms.kamakshi" target="_blank" rel="noopener" aria-label="Kamakshi Handlooms on Instagram (@kamakshihandlooms)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a><a href="https://facebook.com/handlooms.kamakshi" target="_blank" rel="noopener" aria-label="Kamakshi Handlooms on Facebook (@kamakshihandlooms)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M14 8h2.5V4.5H14A4.5 4.5 0 0 0 9.5 9v2.5H7V15h2.5v6H13v-6h2.5l.5-3.5h-3V9c0-.6.4-1 1-1z"/></svg><span>Facebook</span></a><a href="https://youtube.com/@handlooms.kamakshi" target="_blank" rel="noopener" aria-label="Kamakshi Handlooms on YouTube (@kamakshihandlooms)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor" stroke="none"/></svg><span>YouTube</span></a><a href="https://pinterest.com/kamakshihandlooms" target="_blank" rel="noopener" aria-label="Kamakshi Handlooms on Pinterest (@kamakshihandlooms)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7c-2.5 0-4 1.7-4 3.6 0 1.2.5 2.2 1.4 2.6l.5-1.4c-.3-.3-.5-.8-.5-1.3 0-1.3 1-2.4 2.6-2.4 1.4 0 2.4.9 2.4 2.1 0 1.6-.7 3-1.8 3-.6 0-1-.5-.9-1.1l.4-1.7c.1-.5-.2-.9-.7-.9-.6 0-1 .6-1 1.3l-1 4.2"/></svg><span>Pinterest</span></a></nav></div>
-<div><h3>Explore the palace</h3><p><a href="#entrance">The Entrance</a><br><a href="gallery.html">The Kasavu Gallery</a><br><a href="gallery.html" data-open-journey>The Loom Atelier</a><br><a href="#display">The Royal Display</a><br><a href="#royalRail">The Kasavu Collection</a><br><a href="#promise">The Palace Promise</a><br><a href="#authenticity">Authenticity</a><br><a href="#vault">Bridal Collection</a><br><a href="#partners">Weaver Partnerships</a><br><a href="/articles.html">Articles</a><br><a href="/contact.html">Contact Us</a></p></div>
+<div><h3>Explore the palace</h3><p><a href="#entrance">The Entrance</a><br><a href="#gallery">The Kasavu Gallery</a><br><a href="gallery.html" data-open-journey>The Loom Atelier</a><br><a href="#display">The Royal Display</a><br><a href="#royalRail">The Kasavu Collection</a><br><a href="#promise">The Palace Promise</a><br><a href="#authenticity">Authenticity</a><br><a href="#vault">Bridal Collection</a><br><a href="#partners">Weaver Partnerships</a><br><a href="/articles.html">Articles</a><br><a href="/contact.html">Contact Us</a></p></div>
 <div><h3>Policies</h3><p><a href="/privacy.html">Privacy</a><br><a href="/terms.html">Terms</a><br><a href="/shipping.html">Shipping</a><br><a href="/returns.html">Returns</a></p><p>Draft policies — published in full before launch. No orders are taken on this preview.</p></div>
 </div></footer>
 
@@ -688,7 +661,7 @@ window.scrollTo(0,0);
 <h2>Choose your room</h2>
 <nav aria-label="Rooms">
 <a class="room" href="#entrance"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 42V20l16-12 16 12v22M18 42V28h12v14M8 42h32"/></svg><span class="rn">The Entrance</span><span class="rd">Palace gates at dusk</span></a>
-<a class="room" href="gallery.html"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 42V22a6 6 0 0 1 12 0v20M26 42V22a6 6 0 0 1 12 0v20M6 42h36"/></svg><span class="rn">Kasavu Gallery</span><span class="rd">The central hall, drag to look</span></a>
+<a class="room" href="#gallery"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 42V22a6 6 0 0 1 12 0v20M26 42V22a6 6 0 0 1 12 0v20M6 42h36"/></svg><span class="rn">Kasavu Gallery</span><span class="rd">The central hall, models lined up</span></a>
 <a class="room" href="gallery.html" data-open-journey><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 10h32M8 38h32M14 10v28M24 10v28M34 10v28M8 24h32"/></svg><span class="rn">Loom Atelier</span><span class="rd">Cotton to kasavu, seed to saree</span></a>
 <a class="room" href="#display"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6l4 10 11 1-8 7 2 11-9-6-9 6 2-11-8-7 11-1z"/></svg><span class="rn">The Royal Display</span><span class="rd">Six Courts, Choose Your Kasavu &amp; The Kasavu Collection</span></a>
 <a class="room" href="#vault"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 42V24a10 10 0 0 1 20 0v18M10 42h28M24 24v6M24 34h.1"/></svg><span class="rn">Bridal Collection</span><span class="rd">Wedding &amp; real-zari pieces</span></a>
@@ -989,7 +962,7 @@ if(!was){var h=HOTSPOTS[b.dataset.hot];
 document.getElementById("hotTitle").textContent=h.t;
 document.getElementById("hotBody").textContent=h.b;
 hotCard.classList.add("open");b.setAttribute("aria-expanded","true")}}});
-document.getElementById("hotClose").onclick=hideHot;
+var _hc=document.getElementById("hotClose");if(_hc)_hc.onclick=hideHot;
 /* Drag-to-look panorama — inertia, one moving layer.
    The backdrop is oversized beyond the viewport at every breakpoint
    (see .pano img width), so large screens always have pan range.
@@ -999,7 +972,7 @@ document.getElementById("hotClose").onclick=hideHot;
    Mouse drag still pans both axes. Title and plaque never move. */
 (function(){
 var gallery=document.getElementById("gallery"),pano=document.getElementById("pano"),
-img=document.getElementById("panoImg"),stage=gallery.querySelector(".hero-stage");
+img=document.getElementById("panoImg"),stage=gallery.querySelector(".hero-stage");if(!pano||!img||!stage)return;
 /* Resting view is lowered a touch so the chandelier lamp hangs fully
    visible in the gap between the title and the presentation arch. */
 var lift=Math.min(36,Math.round(window.innerHeight*.04));
@@ -2244,9 +2217,9 @@ form.addEventListener("submit",function(ev){
 <script>(function(){var g=document.getElementById('heroLoadGuard');if(!g)return;function done(){g.classList.add('done');setTimeout(function(){g.remove()},650)}var img=document.querySelector('.entrance-sticky .bg img');if(img&&img.complete&&img.naturalWidth){requestAnimationFrame(done)}else if(img){img.addEventListener('load',done,{once:true});img.addEventListener('error',done,{once:true});setTimeout(done,2600)}else{setTimeout(done,900)}})();</script>
 <script>(function(){function home(){document.body.classList.toggle('at-home',window.scrollY<60)}window.addEventListener('scroll',home,{passive:true});window.addEventListener('resize',home);home()})();</script>
 <button id="backTop" type="button" aria-label="Back to top">↑</button><script>(function(){var b=document.getElementById('backTop');function t(){b.classList.toggle('show',window.scrollY>700)}window.addEventListener('scroll',t,{passive:true});t();b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})})})();</script>
-<script id="journey-deep-link">(function(){var q=new URLSearchParams(location.search);var j=q.get('journey');if(j!=='seed'&&j!=='1')return;try{sessionStorage.setItem('kamakshi-journey','palace')}catch(e){}document.documentElement.classList.remove('journey-locked');var ret=q.get('return');function open(){var b=document.getElementById('openJourney');if(b)b.click()}if(document.readyState==='complete')setTimeout(open,350);else window.addEventListener('load',function(){setTimeout(open,350)});var fromGallery=ret==='gallery'||/gallery\.html/.test(document.referrer||'');
+<script id="journey-deep-link">(function(){var q=new URLSearchParams(location.search);var j=q.get('journey');if(j!=='seed'&&j!=='1')return;try{sessionStorage.setItem('kamakshi-journey','palace')}catch(e){}document.documentElement.classList.remove('journey-locked');var ret=q.get('return');function open(){var b=document.getElementById('openJourney');if(b)b.click()}if(document.readyState==='complete')setTimeout(open,350);else window.addEventListener('load',function(){setTimeout(open,350)});var fromGallery=ret==='gallery'||ret==='palace-gallery'||/gallery\.html/.test(document.referrer||'');
 if(fromGallery){
- var goBack=function(){if(history.length>1&&/gallery\.html/.test(document.referrer||'')){history.back()}else{location.href='gallery.html'}};
+ var goBack=function(){if(ret==='palace-gallery'){location.href='index.html#gallery'}else if(history.length>1&&/gallery\.html/.test(document.referrer||'')){history.back()}else{location.href='gallery.html'}};
  document.addEventListener('click',function(e){if(e.target.closest('#journeyClose,#journeyBack')){e.preventDefault();e.stopPropagation();goBack()}},true);
  document.addEventListener('keydown',function(e){if(e.key==='Escape'){e.preventDefault();e.stopPropagation();goBack()}},true);
 }})();</script>
