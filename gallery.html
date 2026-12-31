@@ -93,7 +93,7 @@ html.embed .shell{height:100%;min-height:0;grid-template-rows:minmax(0,1fr) auto
 <div class="arrows"><button class="control" id="prev" aria-label="Previous look"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="control" id="next" aria-label="Next look"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
 <div class="counter"><b id="num">01</b><i><em></em></i>10</div>
 <div class="tools"><button class="control" id="motion"></button><button class="control" id="zoom" title="Enlarge saree" aria-label="Enlarge saree"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></button></div></main>
-<div class="bar"><a class="story" href="https://kamakshihandlooms.com/index.html?journey=seed&amp;return=gallery"><span class="control"><svg viewBox="0 0 20 20"><path fill="currentColor" d="M5 3l11 7-11 7z"/></svg></span><div>Seed to Kasavu<small>Watch the making</small></div></a>
+<div class="bar"><a class="story" href="https://kamakshihandlooms.com/index.html?journey=seed&amp;return=gallery&amp;v=seedfix1"><span class="control"><svg viewBox="0 0 20 20"><path fill="currentColor" d="M5 3l11 7-11 7z"/></svg></span><div>Seed to Kasavu<small>Watch the making</small></div></a>
 <div class="details" aria-live="polite" aria-atomic="true"><h2></h2><div class="price"></div></div>
 <a class="cta"><span>View piece</span><svg viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></svg></a></div></div>
 <dialog aria-label="Saree close-up"><div id="viewer"><img alt=""></div><button class="control" id="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button><div class="tools"><button class="control" id="minus" aria-label="Zoom out">−</button><button id="readout" title="Fit to screen"></button><button class="control" id="plus" aria-label="Zoom in">+</button></div></dialog>
@@ -189,5 +189,5 @@ document.querySelector('.story').addEventListener('click',()=>{
 let savedIndex=0;
 try{savedIndex=parseInt(sessionStorage.getItem('kamakshi-runway-index')||'0',10)||0}catch(e){}
 select(savedIndex);
-</script><script id="runway-embed">(function(){if(new URLSearchParams(location.search).get('embed')!=='1')return;document.documentElement.classList.add('embed');var s=document.querySelector('.story');if(s){s.href='https://kamakshihandlooms.com/index.html?journey=seed&return=palace-gallery';s.target='_top'}document.querySelectorAll('#pieceDialog a').forEach(function(a){a.target='_top'})})();</script>
+</script><script id="runway-embed">(function(){if(new URLSearchParams(location.search).get('embed')!=='1')return;document.documentElement.classList.add('embed');var s=document.querySelector('.story');if(s){s.href='https://kamakshihandlooms.com/index.html?journey=seed&return=palace-gallery&v=seedfix1';s.target='_top'}document.querySelectorAll('#pieceDialog a').forEach(function(a){a.target='_top'})})();</script>
 </body></html>
