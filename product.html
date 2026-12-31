@@ -122,5 +122,5 @@ fetch(API+'/products?select='+SELECT+'&'+filter+'&illustrative=eq.false&limit=1'
    .then(function(r){return r.ok?r.json():[]}).then(function(rel){render(piece,rel)}).catch(function(){render(piece,[])});
  }).catch(notFound);
 })();
-</script><script>document.querySelectorAll('[data-back-gallery]').forEach(function(a){a.addEventListener('click',function(e){try{var r=document.referrer||'';if(history.length>1&&/(gallery\.html|index\.html|kamakshihandlooms\.com\/?($|\?|#))/.test(r)){e.preventDefault();history.back();}}catch(_){}});});</script>
+</script>
 </body></html>
